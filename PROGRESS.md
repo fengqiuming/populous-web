@@ -19,7 +19,7 @@
 
 - [x] 2026-12-26 上线后修复 React #418 hydration 文本不匹配：根源是 index.html 的 SSR 预渲染文本仍为英文、与汉化后客户端初始渲染中文不一致（英文版无此错，汉化引入）。用三阶段字典+模板映射同步 index.html 预渲染文本/aria-label 共 39 条 43 处（script/flight 数据不动，dock 指令 `buildings · Insert` 等客户端本就英文故保留），本地 Playwright 验证控制台 #418 消失、主菜单正常、小屏无错、网络零失败。已合并 main 上线（1228900，PR #2 因 PROGRESS 分叉冲突改为直推 index.html）
 
-- [ ] 2026-12-26 上线后补漏抓纹理 insect.png 等 6 个：用户截图报 original/insect.png 404（虫群法术运行时拼名纹理，scene chunk Q(`insect`) 加载，镜像漏抓）。整类枚举：scene 纹理加载器全部字面名 + atlas/backdrop/modelAtlas 动态值 + 三 chunk 221 个候选名与 20 个法术 id 逐个探源站，源站 200 且本地缺失共 6 个：insect.png(256B,32x32)、swamp.png(12096B,97x843，Q(`swamp`) 沼泽纹理同样漏抓)、blast.png(404B)、bloodlust.png(1347B)、bridge.png(305B)、lightning.png(322B)（后四个源站有文件但当前代码未见纹理加载引用，一并补齐镜像）；其余候选源站均 404，hfx-base.png 仍为源站缺口。已下载校验 PNG 并入本地 site/ 镜像，上传包 zh/upload-missing/original/ 共 14730 字节，本地合并目录 Playwright 验证六文件 200、insect/swamp 解码正常、控制台零错误、网络零失败。待 Mac 网页上传到 main（建议同步 english 分支，原始备份分支不动）
+- [x] 2026-12-27 上线后补漏抓纹理 insect.png 等 6 个：用户截图报 original/insect.png 404（虫群法术运行时拼名纹理，scene chunk Q(`insect`) 加载，镜像漏抓）。整类枚举：scene 纹理加载器全部字面名 + atlas/backdrop/modelAtlas 动态值 + 三 chunk 221 个候选名与 20 个法术 id 逐个探源站，源站 200 且本地缺失共 6 个：insect.png(256B,32x32)、swamp.png(12096B,97x843，Q(`swamp`) 沼泽纹理同样漏抓)、blast.png(404B)、bloodlust.png(1347B)、bridge.png(305B)、lightning.png(322B)（后四个源站有文件但当前代码未见纹理加载引用，一并补齐镜像）；其余候选源站均 404，hfx-base.png 仍为源站缺口。已下载校验 PNG 并入本地 site/ 镜像，上传包 zh/upload-missing/original/ 共 14730 字节，本地合并目录 Playwright 验证六文件 200、insect/swamp 解码正常、控制台零错误、网络零失败。已 Mac 网页上传 main（7b76e9e）并同步 english 分支（a55773f），原始备份分支不动；线上六文件实测全 200
 
 ## 说明
 
